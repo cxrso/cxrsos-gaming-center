@@ -93,6 +93,7 @@
         b.append(icon,name);categoryNav.appendChild(b);
       });
       refreshCounts();
+      if(nativeFilter.value==="none"&&options.length){nativeFilter.value=options[0].value;nativeFilter.dispatchEvent(new Event("change",{bubbles:true}));syncActiveFromNative();}
     }
     function refreshCounts(){
       // The canonical category membership is zone.special in the original data.
