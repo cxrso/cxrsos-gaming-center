@@ -394,3 +394,101 @@ html body #cxrso-gamehub-hero{
   html body #container .zone-item button{transition:none!important}
   html body #container .zone-item:hover{transform:none!important}
 }
+
+
+/* NEXUS GAMING — neutral silver/white liquid glass finish */
+:root{
+  --nexus-glass-edge:rgba(255,255,255,.48);
+  --nexus-glass-top:rgba(255,255,255,.30);
+  --nexus-glass-blue:rgba(255,255,255,.10);
+  --nexus-glass-violet:rgba(220,220,228,.10);
+}
+html body{
+  background-color:#08090d!important;
+  background-image:
+    linear-gradient(180deg,rgba(5,6,10,.30),rgba(5,6,10,.56) 55%,rgba(5,6,10,.72)),
+    radial-gradient(ellipse at 16% 10%,rgba(255,255,255,.11),transparent 42%),
+    radial-gradient(ellipse at 82% 68%,rgba(190,195,208,.10),transparent 45%),
+    url("https://images.unsplash.com/photo-1628498188904-036f5e25e93e?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=3000")!important;
+  background-position:center,center,center,center center!important;
+  background-size:cover,cover,cover,cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+html body header,
+html body #cxrso-sidebar{
+  background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(195,199,210,.12) 48%,rgba(125,130,145,.15))!important;
+  border:1px solid rgba(255,255,255,.38)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.10),0 18px 48px rgba(0,0,0,.38)!important;
+  backdrop-filter:blur(30px) saturate(125%)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(125%)!important;
+}
+html body #cxrso-sidebar .cxrso-side-toggle,
+html body #cxrso-side-mobile,
+html body #cxrso-sidebar .cxrso-side-link,
+html body #searchBar,
+html body #sortOptions,
+html body #filterOptions,
+html body .control-button,
+html body .zone-header button,
+html body #zoneViewer .zone-header button{
+  color:#fff!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.27),rgba(195,199,210,.15) 55%,rgba(110,115,130,.14))!important;
+  border:1px solid rgba(255,255,255,.36)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.43),inset 0 -1px 0 rgba(255,255,255,.08),0 7px 22px rgba(0,0,0,.20)!important;
+  backdrop-filter:blur(22px) saturate(125%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(125%)!important;
+}
+html body #cxrso-sidebar .cxrso-side-link:hover,
+html body #cxrso-sidebar .cxrso-side-link[aria-current="page"]{
+  background:linear-gradient(145deg,rgba(255,255,255,.38),rgba(210,212,220,.22))!important;
+  border-color:rgba(255,255,255,.58)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.56),0 8px 24px rgba(0,0,0,.22)!important;
+}
+html body #container .zone-item,
+html body #featuredZones .zone-item{
+  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(190,194,205,.14) 48%,rgba(95,100,115,.16))!important;
+  border-color:rgba(255,255,255,.40)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.10),0 16px 42px rgba(0,0,0,.32)!important;
+  backdrop-filter:blur(26px) saturate(125%)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(125%)!important;
+}
+html body #container .zone-item::after,
+html body #featuredZones .zone-item::after{
+  background:
+    radial-gradient(160px circle at var(--nexus-pointer-x,50%) var(--nexus-pointer-y,50%),rgba(255,255,255,.34),rgba(255,255,255,.13) 36%,transparent 74%),
+    repeating-radial-gradient(circle at var(--nexus-pointer-x,50%) var(--nexus-pointer-y,50%),transparent 0 16px,rgba(255,255,255,.10) 17px 18px,transparent 19px 33px)!important;
+}
+html body #container .zone-item button,
+html body #featuredZones .zone-item button{
+  background:linear-gradient(135deg,rgba(255,255,255,.27),rgba(190,194,204,.19) 55%,rgba(105,110,122,.16))!important;
+  border-top-color:rgba(255,255,255,.30)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(255,255,255,.07)!important;
+  color:#fff!important;
+}
+html body #container .zone-item:hover button,
+html body #featuredZones .zone-item:hover button{
+  background:linear-gradient(135deg,rgba(255,255,255,.40),rgba(215,217,224,.25))!important;
+}
+html body #cxrso-gamehub-hero{
+  background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(190,194,205,.13) 55%,rgba(90,95,110,.16))!important;
+  border-color:rgba(255,255,255,.40)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 20px 55px rgba(0,0,0,.32)!important;
+}
+html body .zone-header,
+html body #zoneViewer .zone-header{
+  background:linear-gradient(120deg,rgba(255,255,255,.19),rgba(165,169,181,.15))!important;
+  border-bottom-color:rgba(255,255,255,.34)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 12px 36px rgba(0,0,0,.30)!important;
+}
+html body #allZonesWrapper{
+  background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(170,175,188,.06))!important;
+  border-color:rgba(255,255,255,.18)!important;
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html body #container .zone-item:hover,
+  html body #featuredZones .zone-item:hover{
+    border-color:rgba(255,255,255,.68)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.60),0 20px 48px rgba(0,0,0,.38),0 0 28px rgba(255,255,255,.10)!important;
+  }
+}
