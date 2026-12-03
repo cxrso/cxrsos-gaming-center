@@ -37,7 +37,7 @@
     const sidebar=document.createElement("aside");
     sidebar.id="cxrso-sidebar";
     sidebar.setAttribute("aria-label","Game center navigation");
-    sidebar.innerHTML='<div class="cxrso-side-head"><div class="cxrso-side-brand">NEXUS <span>GAMING</span></div><button class="cxrso-side-toggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">‹</button></div><div class="nexus-side-search"></div><section class="cxrso-side-section"><div class="cxrso-side-label">Game sections</div><nav class="cxrso-side-nav" id="cxrso-side-categories" aria-label="Game categories"><div class="cxrso-side-empty">Loading categories…</div></nav></section><a class="cxrso-side-proxy" href="https://cxrsos-scramjet-engine.onrender.com/" target="_blank" rel="noopener noreferrer"><span class="cxrso-side-icon">◉</span><span class="cxrso-side-name">NEXUS Browser</span><span class="nexus-proxy-arrow">↗</span></a><div class="cxrso-side-footer">Explore beyond the ordinary</div>';
+    sidebar.innerHTML='<div class="cxrso-side-head"><div class="cxrso-side-brand">N Ξ X U S <span>GAMING</span></div><button class="cxrso-side-toggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">‹</button></div><div class="nexus-side-search"></div><section class="cxrso-side-section"><div class="cxrso-side-label">Game sections</div><nav class="cxrso-side-nav" id="cxrso-side-categories" aria-label="Game categories"><div class="cxrso-side-empty">Loading categories…</div></nav></section><a class="cxrso-side-proxy" href="https://cxrsos-scramjet-engine.onrender.com/" target="_blank" rel="noopener noreferrer"><span class="cxrso-side-icon">◉</span><span class="cxrso-side-name">N Ξ X U S Browser</span><span class="nexus-proxy-arrow">↗</span></a><div class="cxrso-side-footer">Explore beyond the ordinary</div>';
     document.body.appendChild(sidebar);
     const searchMount=sidebar.querySelector(".nexus-side-search");
     if(nativeSearch&&searchMount)searchMount.appendChild(nativeSearch);
@@ -45,7 +45,7 @@
     if(header)header.classList.add("nexus-header-compact");
     const intro=document.querySelector(".cxrso-library-intro");
     const main=document.querySelector("main");
-    if(main&&!document.getElementById("nexus-greeting")){const greeting=document.createElement("section");greeting.id="nexus-greeting";greeting.innerHTML='<div class="nexus-greeting-kicker">NEXUS GAMING</div><h1></h1><p>Your next adventure starts here.</p>';main.insertBefore(greeting,main.firstChild);}
+    if(main&&!document.getElementById("nexus-greeting")){const greeting=document.createElement("section");greeting.id="nexus-greeting";greeting.innerHTML='<div class="nexus-greeting-kicker">N Ξ X U S GAMING</div><h1></h1><p>Your next adventure starts here.</p>';main.insertBefore(greeting,main.firstChild);}
     const allWrapper=document.getElementById("allZonesWrapper");
     if(main&&allWrapper&&!document.getElementById("nexus-start-prompt")){const prompt=document.createElement("section");prompt.id="nexus-start-prompt";prompt.innerHTML='<div class="nexus-start-orbit">✦</div><h2>Select a category or search to get started!</h2><p>Choose a game section from the sidebar, or search for a game above.</p>';allWrapper.parentNode.insertBefore(prompt,allWrapper);}
     document.body.classList.add("nexus-awaiting-choice");
@@ -53,7 +53,7 @@
     const allSummary=document.getElementById("allSummary");if(allSummary)allSummary.hidden=true;
     setupWelcome();
     const mobile=document.createElement("button");mobile.id="cxrso-side-mobile";mobile.type="button";mobile.textContent="☰";mobile.setAttribute("aria-label","Open game navigation");document.body.appendChild(mobile);
-    // NEXUS uses one fixed visual identity: deep-space + liquid glass.
+    // N Ξ X U S uses one fixed visual identity: deep-space + liquid glass.
     document.body.dataset.cxrsoTheme="maroon";
     document.body.dataset.cxrsoWallpaper="ambient";
     const collapsed=readSetting(KEY)!=="false";
@@ -125,7 +125,7 @@
     const greeting=document.querySelector("#nexus-greeting h1");
     const setGreeting=name=>{if(greeting)greeting.textContent="Welcome, "+name;};
     if(username){setGreeting(username);return;}
-    const overlay=document.createElement("div");overlay.className="nexus-welcome-overlay";overlay.innerHTML='<form class="nexus-welcome-card"><div class="nexus-welcome-mark">NEXUS</div><div class="nexus-welcome-kicker">WELCOME TO THE NEXT LEVEL</div><h1>Welcome</h1><p>Make a Unique Username:</p><input class="nexus-username-input" type="text" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Enter your username" aria-label="Choose a username" required><button class="nexus-enter-button" type="submit">Enter <span>↗</span></button><div class="nexus-welcome-note">Your username is saved on this device.</div></form>';
+    const overlay=document.createElement("div");overlay.className="nexus-welcome-overlay";overlay.innerHTML='<form class="nexus-welcome-card"><div class="nexus-welcome-mark">N Ξ X U S</div><div class="nexus-welcome-kicker">WELCOME TO THE NEXT LEVEL</div><h1>Welcome</h1><p>Make a Unique Username:</p><input class="nexus-username-input" type="text" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Enter your username" aria-label="Choose a username" required><button class="nexus-enter-button" type="submit">Enter <span>↗</span></button><div class="nexus-welcome-note">Your username is saved on this device.</div></form>';
     document.body.appendChild(overlay);
     const input=overlay.querySelector("input");input.focus();
     overlay.querySelector("form").addEventListener("submit",event=>{event.preventDefault();const name=input.value.trim().replace(/\s+/g," ");if(name.length<2){input.setCustomValidity("Please enter at least 2 characters.");input.reportValidity();return;}input.setCustomValidity("");try{localStorage.setItem(USER_KEY,name);}catch(_){}setGreeting(name);overlay.classList.add("nexus-welcome-exit");window.setTimeout(()=>overlay.remove(),650);});
@@ -142,7 +142,7 @@
     tile.style.setProperty("--nexus-pointer-x",(event.clientX-rect.left)+"px");
     tile.style.setProperty("--nexus-pointer-y",(event.clientY-rect.top)+"px");
   },{passive:true});
-  // Strip advertising containers from the top-level NEXUS page. Game content inside
+  // Strip advertising containers from the top-level N Ξ X U S page. Game content inside
   // cross-origin iframes is left untouched; these selectors target page-level ad units.
   (function removePageAds(){
     const selectors=[
