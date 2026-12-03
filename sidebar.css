@@ -666,3 +666,14 @@ body>header .control-button:hover{transform:translateY(-3px) scale(1.04);box-sha
 @keyframes nexus-overlay-out{to{opacity:0;visibility:hidden;backdrop-filter:blur(0)}}
 @media(max-width:800px){#cxrso-sidebar{top:12px!important;left:12px!important;bottom:12px!important;width:min(340px,88vw)!important}body.cxrso-sidebar-collapsed #cxrso-sidebar{width:min(76px,20vw)!important}body.cxrso-sidebar-expanded main,body.cxrso-sidebar-collapsed main{margin-left:0!important;padding:78px 14px 36px!important}body>header .header-content{padding:10px 14px!important}.nexus-welcome-card{border-radius:26px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* NEXUS — intentional empty landing state until a category or search is chosen. */
+body.nexus-awaiting-choice #allZonesWrapper{display:none!important}
+#nexus-start-prompt{display:none;min-height:clamp(240px,42vh,430px);margin:20px 0 30px;place-items:center;align-content:center;gap:14px;text-align:center;padding:32px 22px;border:1px solid rgba(255,255,255,.22);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(150,160,180,.045));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 22px 65px rgba(0,0,0,.22);backdrop-filter:blur(26px) saturate(135%);-webkit-backdrop-filter:blur(26px) saturate(135%)}
+body.nexus-awaiting-choice #nexus-start-prompt{display:grid}
+#nexus-start-prompt h2{margin:0;color:rgba(255,255,255,.94);font-size:clamp(19px,3vw,27px);font-weight:750;letter-spacing:-.035em}
+#nexus-start-prompt p{margin:0;color:rgba(226,232,244,.66);font-size:14px;line-height:1.6}
+.nexus-start-orbit{display:grid;place-items:center;width:54px;height:54px;border-radius:18px;color:#fff;font-size:25px;border:1px solid #ffffff55;background:linear-gradient(145deg,#ffffff35,#ffffff08);box-shadow:inset 0 1px 0 #ffffff88,0 10px 30px #0004;animation:nexus-orbit-glow 3s ease-in-out infinite}
+@keyframes nexus-orbit-glow{0%,100%{transform:translateY(0) rotate(0);box-shadow:inset 0 1px 0 #ffffff88,0 10px 30px #0004}50%{transform:translateY(-5px) rotate(8deg);box-shadow:inset 0 1px 0 #ffffffaa,0 15px 36px #ffffff20}}
+.nexus-welcome-mark{width:auto!important;min-width:116px!important;height:58px!important;padding:0 17px!important;border-radius:17px!important;font-family:'Technix','Eurostile','Bank Gothic','Arial Narrow',sans-serif!important;font-size:20px!important;font-weight:900!important;letter-spacing:.08em!important;white-space:nowrap}
