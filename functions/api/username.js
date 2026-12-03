@@ -49,3 +49,8 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "The username service is temporarily unavailable." }, 503);
   }
 }
+// A browser visit uses GET. Return a clear API response instead of allowing
+// the request to look like a missing page or a static-site fallback.
+export async function onRequestGet() {
+  return json({ ok: false, error: "Use POST to claim a username.", endpoint: "NEXUS username API" }, 405);
+}
