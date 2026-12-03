@@ -98,5 +98,17 @@
     }
     window.addEventListener("storage",e=>{if(e.key===KEY)setCollapsed(e.newValue!=="false");});
   }
+
+  // Cursor-tracked liquid-glass ripple for game tiles. Delegation supports dynamically loaded games.
+  document.addEventListener("pointermove",event=>{
+    if(event.pointerType==="touch")return;
+    const target=event.target;
+    if(!target||typeof target.closest!=="function")return;
+    const tile=target.closest(".zone-item");
+    if(!tile)return;
+    const rect=tile.getBoundingClientRect();
+    tile.style.setProperty("--nexus-pointer-x",(event.clientX-rect.left)+"px");
+    tile.style.setProperty("--nexus-pointer-y",(event.clientY-rect.top)+"px");
+  },{passive:true});
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
