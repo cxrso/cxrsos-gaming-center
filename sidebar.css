@@ -845,15 +845,15 @@ html body #cxrso-sidebar .cxrso-appearance select:focus-visible{
 
 
 
-/* NEXUS — neutral silver glass sidebar; RGB channels are deliberately equal to eliminate blue tint. */
+/* NEXUS — darker neutral graphite glass sidebar; no blue channel tint. */
 html body #cxrso-sidebar{
-  background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(190,190,190,.085) 50%,rgba(105,105,105,.10))!important;
-  background-color:rgba(35,35,35,.80)!important;
-  border:1px solid rgba(255,255,255,.40)!important;
+  background:linear-gradient(145deg,rgba(95,95,95,.19),rgba(48,48,48,.20) 50%,rgba(18,18,18,.34))!important;
+  background-color:rgba(22,22,22,.94)!important;
+  border:1px solid rgba(255,255,255,.22)!important;
   border-radius:28px!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.10),0 22px 65px rgba(0,0,0,.38),0 0 38px rgba(255,255,255,.035)!important;
-  backdrop-filter:blur(45px) grayscale(.35) saturate(110%)!important;
-  -webkit-backdrop-filter:blur(45px) grayscale(.35) saturate(110%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(255,255,255,.06),0 22px 65px rgba(0,0,0,.52),0 0 30px rgba(255,255,255,.018)!important;
+  backdrop-filter:blur(45px) grayscale(.4) saturate(90%)!important;
+  -webkit-backdrop-filter:blur(45px) grayscale(.4) saturate(90%)!important;
 }
 html body #cxrso-sidebar .cxrso-side-link,
 html body #cxrso-sidebar .cxrso-side-proxy,
@@ -861,18 +861,18 @@ html body #cxrso-sidebar .cxrso-side-toggle,
 html body #cxrso-sidebar #searchBar,
 html body #cxrso-side-mobile{
   border-radius:14px!important;
-  background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(190,190,190,.075) 55%,rgba(100,100,100,.085))!important;
-  border:1px solid rgba(255,255,255,.27)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),0 8px 20px rgba(0,0,0,.22)!important;
-  backdrop-filter:blur(22px) grayscale(.35) saturate(110%)!important;
-  -webkit-backdrop-filter:blur(22px) grayscale(.35) saturate(110%)!important;
+  background:linear-gradient(145deg,rgba(105,105,105,.17),rgba(48,48,48,.20) 55%,rgba(16,16,16,.24))!important;
+  border:1px solid rgba(255,255,255,.17)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(255,255,255,.035),0 8px 20px rgba(0,0,0,.34)!important;
+  backdrop-filter:blur(22px) grayscale(.4) saturate(90%)!important;
+  -webkit-backdrop-filter:blur(22px) grayscale(.4) saturate(90%)!important;
 }
 html body #cxrso-sidebar .cxrso-side-link:hover,
 html body #cxrso-sidebar .cxrso-side-proxy:hover,
 html body #cxrso-sidebar .cxrso-side-link[aria-current="page"]{
-  background:linear-gradient(145deg,rgba(255,255,255,.27),rgba(205,205,205,.13) 55%,rgba(120,120,120,.14))!important;
-  border-color:rgba(255,255,255,.44)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 12px 26px rgba(0,0,0,.28)!important;
+  background:linear-gradient(145deg,rgba(130,130,130,.22),rgba(65,65,65,.24) 55%,rgba(25,25,25,.28))!important;
+  border-color:rgba(255,255,255,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 12px 26px rgba(0,0,0,.40)!important;
 }
 html body #cxrso-sidebar .cxrso-side-label,
 html body #cxrso-sidebar .cxrso-side-footer{color:rgba(255,255,255,.66)!important}
