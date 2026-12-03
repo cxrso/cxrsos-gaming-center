@@ -73,9 +73,9 @@ function renderStartPage(){
   page.innerHTML='<div class="start-mark">N</div><p class="start-eyebrow">NEXUS BROWSER</p><h1>Where to?</h1><p>Search the web or enter a website address above.</p><form id="start-form" class="start-search"><input id="start-address" placeholder="Search Google or enter a URL" autocomplete="off" aria-label="Search the web"><button type="submit">Search</button></form><div class="quick-links"><a href="https://www.google.com/" data-url="https://www.google.com/">Google</a><a href="https://www.youtube.com/" data-url="https://www.youtube.com/">YouTube</a><a href="https://www.wikipedia.org/" data-url="https://www.wikipedia.org/">Wikipedia</a></div>';
   view.appendChild(page);
   page.querySelector("#start-form").addEventListener("submit",event=>{event.preventDefault();navigate(page.querySelector("#start-address").value,true)});
-  page.querySelectorAll("[data-url]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();navigate(link.dataset.url,true)}));
+
 }
-function createTab(){
+view.addEventListener("click",event=>{\n  const link=event.target.closest("a[data-url]");\n  if(!link||!view.contains(link))return;\n  event.preventDefault();\n  navigate(link.dataset.url,true);\n});\nfunction createTab(){
   if(tabs.length>=MAX_TABS){setStatus("You can have up to 8 tabs open.");return null}
   const tab={id:nextTabId++,title:"New tab",url:"",history:[],historyIndex:-1,frame:null};
   tabs.push(tab);activeTabId=tab.id;updateActiveView();return tab;
