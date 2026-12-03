@@ -142,5 +142,33 @@
     tile.style.setProperty("--nexus-pointer-x",(event.clientX-rect.left)+"px");
     tile.style.setProperty("--nexus-pointer-y",(event.clientY-rect.top)+"px");
   },{passive:true});
+  // Strip advertising containers from the top-level NEXUS page. Game content inside
+  // cross-origin iframes is left untouched; these selectors target page-level ad units.
+  (function removePageAds(){
+    const selectors=[
+      "[data-reviq-sticky-ad]",
+      "body > [data-ad]",
+      "body > #aniBox",
+      "body > avp-player-ui[data-ad-owner='video']",
+      "body > avp-video-ad",
+      "body > #aniview_slot_1641045001",
+      "body > #aniview_slot_1641045001gui",
+      "body > [id^='google_ads_iframe_']",
+      "body > iframe[title='3rd party ad content']"
+    ];
+    const style=document.createElement("style");
+    style.id="nexus-no-ads";
+    style.textContent=selectors.join(",")+"{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;max-height:0!important;overflow:hidden!important}";
+    (document.head||document.documentElement).appendChild(style);
+    const clean=root=>{
+      if(!root||root.nodeType!==1)return;
+      if(root.matches&&selectors.some(sel=>{try{return root.matches(sel)}catch(_){return false}})){root.remove();return;}
+      if(root.querySelectorAll)selectors.forEach(sel=>{try{root.querySelectorAll(sel).forEach(node=>node.remove())}catch(_){}});
+    };
+    clean(document.body);
+    const observer=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(clean)));
+    observer.observe(document.documentElement,{childList:true,subtree:true});
+  })();
+
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
