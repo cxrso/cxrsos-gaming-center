@@ -1,4 +1,4 @@
-# CXRSO Browser — Scramjet Engine
+# NEXUS Browser — Scramjet Engine
 
 This service is isolated in `/scramjet`; it does not replace or modify the Gaming Center's existing games.
 
