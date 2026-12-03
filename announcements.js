@@ -43,7 +43,7 @@
       aria-labelledby="cxrso-updates-title" tabindex="-1">
       <header class="cxrso-updates-head">
         <div><h2 id="cxrso-updates-title">📢 Latest fixes &amp; updates</h2>
-          <p class="cxrso-updates-subtitle">What's new at NEXUS GAMING</p></div>
+          <p class="cxrso-updates-subtitle">What's new at N Ξ X U S GAMING</p></div>
         <button id="cxrso-updates-close" type="button" aria-label="Close updates">×</button>
       </header>
       <div id="cxrso-updates-list" aria-live="polite"><div class="cxrso-updates-empty">Loading updates…</div></div>
