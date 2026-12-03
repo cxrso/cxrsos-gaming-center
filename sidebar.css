@@ -737,3 +737,7 @@ html body>header{display:none!important;visibility:hidden!important;}
 html body>header .control-buttons,
 html body>header .control-button{display:none!important;visibility:hidden!important;}
 @media(max-width:800px){body.cxrso-sidebar-expanded main,body.cxrso-sidebar-collapsed main{padding-top:24px!important;}}
+
+
+/* Hide legacy footer actions while retaining their markup and handlers for easy restoration. */
+html body .footer-links{display:none!important;visibility:hidden!important;}
