@@ -508,3 +508,33 @@ html body #cxrso-sidebar{
   backdrop-filter:blur(38px) saturate(115%)!important;
   -webkit-backdrop-filter:blur(38px) saturate(115%)!important;
 }
+
+
+/* NEXUS GAMING — one continuous sidebar, full-width navigation rows.
+   The sidebar itself owns scrolling; category lists must not become nested scroll panes. */
+html body #cxrso-sidebar{
+  align-items:stretch!important;
+}
+html body #cxrso-sidebar .cxrso-side-section,
+html body #cxrso-sidebar .cxrso-side-nav{
+  width:100%!important;
+  min-width:0!important;
+  align-self:stretch!important;
+}
+html body #cxrso-sidebar .cxrso-side-nav{
+  overflow:visible!important;
+  max-height:none!important;
+  height:auto!important;
+  scrollbar-width:none!important;
+}
+html body #cxrso-sidebar #cxrso-side-categories{
+  max-height:none!important;
+  overflow:visible!important;
+}
+html body #cxrso-sidebar .cxrso-side-link{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:100%!important;
+  align-self:stretch!important;
+}
