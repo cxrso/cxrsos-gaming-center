@@ -946,8 +946,16 @@ footer{background:#101014!important;border-top:1px solid var(--cxrso-ui-line)!im
 @media(min-width:801px){body.cxrso-sidebar-expanded main{padding-left:34px!important}body.cxrso-sidebar-collapsed main{padding-left:34px!important}}
 @media(prefers-reduced-motion:reduce){.zone-item{transition:none!important}.zone-item:hover{transform:none!important}}
 </style>
+<style id="nexus-winter-background">
+#nexus-winter-bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;filter:brightness(.58) saturate(.82)}
+body{background:transparent!important;background-image:none!important}
+body>*:not(#nexus-winter-bg){position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){#nexus-winter-bg{display:none}}
+</style>
 </head>
 <body class="dark-mode" data-google-interstitial="true" data-av-preload-interstitial="true">
+    <video id="nexus-winter-bg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="https://www.image2url.com/r2/default/videos/1796338357602-f0c6c815-1356-42b4-870f-0d6bbf8e3bc2.mp4" type="video/mp4"></video>
+    
     
     <header data-google-interstitial="true" data-av-preload-interstitial="true">
         <div class="header-content" data-google-interstitial="true" data-av-preload-interstitial="true">
