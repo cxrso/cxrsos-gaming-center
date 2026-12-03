@@ -1,7 +1,7 @@
 /* CXRSO sidebar rebuild — Stage 1: read-only category discovery + native filter bridge */
 (function(){
   "use strict";
-  const KEY="cxrso-sidebar-collapsed-v1";
+  const KEY="cxrso-sidebar-collapsed-v2";
   function readSetting(key){try{return localStorage.getItem(key);}catch(_){return null;}}
   function writeSetting(key,value){try{localStorage.setItem(key,value);}catch(_){}}
   const ICONS={all:"⌂",featured:"✦",port:"🧩",tools:"🛠️",emulator:"🎮",nes:"🕹️",nds:"🎲",flash:"⚡",dos:"💾",fnf:"🎵",psx:"🎯",gba:"🎮",n64:"🟣"};
@@ -56,13 +56,13 @@
     // N Ξ X U S uses one fixed visual identity: deep-space + liquid glass.
     document.body.dataset.cxrsoTheme="maroon";
     document.body.dataset.cxrsoWallpaper="ambient";
-    const collapsed=readSetting(KEY)!=="false";
+    const collapsed=readSetting(KEY)==="true";
     document.body.classList.toggle("cxrso-sidebar-collapsed",collapsed);
     document.body.classList.toggle("cxrso-sidebar-expanded",!collapsed);
     function setCollapsed(value){document.body.classList.toggle("cxrso-sidebar-collapsed",value);document.body.classList.toggle("cxrso-sidebar-expanded",!value);writeSetting(KEY,String(value));const b=sidebar.querySelector(".cxrso-side-toggle");b.textContent=value?"›":"‹";b.setAttribute("aria-label",value?"Expand sidebar":"Collapse sidebar");}
     setCollapsed(collapsed);
     sidebar.querySelector(".cxrso-side-toggle").addEventListener("click",()=>setCollapsed(!document.body.classList.contains("cxrso-sidebar-collapsed")));
-    mobile.setAttribute("aria-expanded","false");mobile.setAttribute("aria-controls","cxrso-sidebar");mobile.addEventListener("click",()=>{const opened=document.body.classList.toggle("cxrso-sidebar-mobile-open");mobile.setAttribute("aria-expanded",String(opened));});
+    document.body.classList.add("cxrso-sidebar-mobile-open");mobile.setAttribute("aria-expanded","true");mobile.setAttribute("aria-controls","cxrso-sidebar");mobile.addEventListener("click",()=>{const opened=document.body.classList.toggle("cxrso-sidebar-mobile-open");mobile.setAttribute("aria-expanded",String(opened));});
     function closeMobile(){document.body.classList.remove("cxrso-sidebar-mobile-open");mobile.setAttribute("aria-expanded","false");}
     document.addEventListener("click",e=>{if(document.body.classList.contains("cxrso-sidebar-mobile-open")&&!sidebar.contains(e.target)&&!mobile.contains(e.target))closeMobile();});
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("cxrso-sidebar-mobile-open")){closeMobile();mobile.focus();}});
