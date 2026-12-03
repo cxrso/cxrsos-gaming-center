@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-11-30",
+    "type": "Release",
+    "title": "CXRSO Browser published",
+    "description": "CXRSO Browser was published on November 30, 2026."
+  },
+  {
     "date": "2026-11-19",
     "type": "Update",
     "title": "Developer preview access is working",
