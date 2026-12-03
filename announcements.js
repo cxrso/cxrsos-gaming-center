@@ -3,73 +3,29 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    #cxrso-updates-trigger {
-      position: fixed; right: 20px; bottom: 20px; z-index: 99990;
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 12px 17px; border: 1px solid #7d2944; border-radius: 999px;
-      background: #170b10; color: #fff; font: 700 14px/1.2 system-ui, sans-serif;
-      box-shadow: 0 8px 28px #0009; cursor: pointer;
-      transition: transform .18s ease, background .18s ease;
-    }
-    #cxrso-updates-trigger:hover { transform: translateY(-2px); background: #35101f; }
-    #cxrso-updates-trigger:focus-visible, #cxrso-updates-close:focus-visible {
-      outline: 3px solid #ff789c; outline-offset: 3px;
-    }
-    #cxrso-updates-trigger .cxrso-updates-icon { font-size: 19px; }
-    #cxrso-updates-backdrop {
-      position: fixed; inset: 0; z-index: 99991; display: none;
-      align-items: center; justify-content: center; padding: 18px;
-      background: #000b; backdrop-filter: blur(5px);
-    }
-    #cxrso-updates-backdrop.is-open { display: flex; }
-    #cxrso-updates-dialog {
-      width: min(100%, 520px); max-height: min(78vh, 720px); overflow: auto;
-      border: 1px solid #653047; border-radius: 20px; background: #160b11;
-      color: #f8edf1; box-shadow: 0 24px 80px #000b;
-      font-family: system-ui, sans-serif;
-    }
-    .cxrso-updates-head {
-      position: sticky; top: 0; display: flex; align-items: center;
-      justify-content: space-between; gap: 12px; padding: 19px 20px;
-      border-bottom: 1px solid #482033; background: #1d0d15;
-    }
-    .cxrso-updates-head h2 { margin: 0; font-size: 20px; }
-    .cxrso-updates-subtitle { margin: 4px 0 0; color: #c5a8b4; font-size: 12px; }
-    #cxrso-updates-close {
-      width: 36px; height: 36px; flex: 0 0 36px; border: 1px solid #623047;
-      border-radius: 10px; background: #2a111d; color: white; font-size: 22px;
-      cursor: pointer;
-    }
-    #cxrso-updates-list { display: grid; gap: 12px; padding: 18px; }
-    .cxrso-update-item {
-      padding: 15px; border: 1px solid #472235; border-radius: 13px;
-      background: #21101a;
-    }
-    .cxrso-update-meta {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      margin-bottom: 7px; color: #d9a7bb; font-size: 11px; font-weight: 700;
-      letter-spacing: .06em; text-transform: uppercase;
-    }
-    .cxrso-update-tag {
-      padding: 3px 8px; border: 1px solid #71314c; border-radius: 999px;
-      color: #ffb4cb; letter-spacing: 0; text-transform: none;
-    }
-    .cxrso-update-item h3 { margin: 0 0 5px; font-size: 16px; }
-    .cxrso-update-item p { margin: 0; color: #d0bdc5; font-size: 13px; line-height: 1.55; }
-    .cxrso-updates-empty { padding: 20px; color: #c5a8b4; text-align: center; }
-    #cxrso-big-announcement {
-      display:none; width:100%; min-height:46px; padding:11px 16px;
-      border:0; border-bottom:1px solid #d6d6d6; border-radius:0;
-      background:#fff; color:#111; font:900 14px/1.3 system-ui,sans-serif;
-      letter-spacing:.07em; text-align:center; cursor:pointer;
-    }
-    #cxrso-big-announcement.is-visible { display:block; }
-    #cxrso-big-announcement:hover { background:#ededed; }
-    #cxrso-big-announcement:focus-visible { outline:3px solid #a00035; outline-offset:-3px; }
-    @media (max-width: 520px) {
-      #cxrso-updates-trigger { right: 13px; bottom: 13px; padding: 11px 14px; }
-      #cxrso-updates-backdrop { padding: 10px; }
-    }
+    #cxrso-updates-trigger{position:fixed;right:20px;bottom:20px;z-index:99990;display:inline-flex;align-items:center;gap:9px;padding:12px 17px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(170,180,200,.14));color:#fff;font:750 14px/1.2 system-ui,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 32px #0007;backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+    #cxrso-updates-trigger:hover{transform:translateY(-3px);background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(190,198,215,.22));box-shadow:inset 0 1px 0 #fff9,0 18px 38px #0008,0 0 24px #fff2}
+    #cxrso-updates-trigger:focus-visible,#cxrso-updates-close:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    #cxrso-updates-trigger .cxrso-updates-icon{font-size:19px}
+    #cxrso-updates-backdrop{position:fixed;inset:0;z-index:99991;display:none;align-items:center;justify-content:center;padding:18px;background:#02040bd9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+    #cxrso-updates-backdrop.is-open{display:flex}
+    #cxrso-updates-dialog{width:min(100%,520px);max-height:min(78vh,720px);overflow:auto;border:1px solid rgba(255,255,255,.48);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(160,170,190,.10) 55%,rgba(65,75,95,.18));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 28px 90px #000b;backdrop-filter:blur(42px) saturate(150%);-webkit-backdrop-filter:blur(42px) saturate(150%);font-family:system-ui,sans-serif}
+    .cxrso-updates-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 20px;border-bottom:1px solid rgba(255,255,255,.20);background:rgba(190,198,215,.13);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px)}
+    .cxrso-updates-head h2{margin:0;font-size:20px;letter-spacing:-.025em;color:#fff}
+    .cxrso-updates-subtitle{margin:4px 0 0;color:rgba(235,240,250,.68);font-size:12px}
+    #cxrso-updates-close{width:36px;height:36px;flex:0 0 36px;border:1px solid rgba(255,255,255,.44);border-radius:11px;background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(150,160,180,.10));color:white;font-size:22px;cursor:pointer;box-shadow:inset 0 1px 0 #fff8}
+    #cxrso-updates-list{display:grid;gap:12px;padding:18px}
+    .cxrso-update-item{padding:15px;border:1px solid rgba(255,255,255,.28);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(170,180,200,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+    .cxrso-update-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:7px;color:rgba(235,240,250,.62);font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+    .cxrso-update-tag{padding:3px 8px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;background:rgba(255,255,255,.12);letter-spacing:0;text-transform:none}
+    .cxrso-update-item h3{margin:0 0 5px;font-size:16px;color:#fff}
+    .cxrso-update-item p{margin:0;color:rgba(235,240,250,.76);font-size:13px;line-height:1.55}
+    .cxrso-updates-empty{padding:20px;color:rgba(235,240,250,.68);text-align:center}
+    #cxrso-big-announcement{display:none;width:100%;min-height:46px;padding:11px 16px;border:0;border-bottom:1px solid rgba(255,255,255,.35);border-radius:0;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(190,198,215,.78));color:#151820;font:900 14px/1.3 system-ui,sans-serif;letter-spacing:.07em;text-align:center;cursor:pointer}
+    #cxrso-big-announcement.is-visible{display:block}
+    #cxrso-big-announcement:hover{background:#fff}
+    #cxrso-big-announcement:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+    @media(max-width:520px){#cxrso-updates-trigger{right:13px;bottom:13px;padding:11px 14px}#cxrso-updates-backdrop{padding:10px}}
   `;
   document.head.appendChild(style);
 
@@ -87,7 +43,7 @@
       aria-labelledby="cxrso-updates-title" tabindex="-1">
       <header class="cxrso-updates-head">
         <div><h2 id="cxrso-updates-title">📢 Latest fixes &amp; updates</h2>
-          <p class="cxrso-updates-subtitle">What's new at CXRSO Gaming Center</p></div>
+          <p class="cxrso-updates-subtitle">What's new at NEXUS GAMING</p></div>
         <button id="cxrso-updates-close" type="button" aria-label="Close updates">×</button>
       </header>
       <div id="cxrso-updates-list" aria-live="polite"><div class="cxrso-updates-empty">Loading updates…</div></div>
