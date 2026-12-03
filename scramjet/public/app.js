@@ -70,7 +70,7 @@ function updateActiveView(){
 function renderStartPage(){
   const prior=view.querySelector(".start-page");if(prior)prior.remove();
   const page=document.createElement("div");page.className="start-page";
-  page.innerHTML='<div class="start-mark">C</div><p class="start-eyebrow">CXRSO BROWSER</p><h1>Where to?</h1><p>Search the web or enter a website address above.</p><form id="start-form" class="start-search"><input id="start-address" placeholder="Search Google or enter a URL" autocomplete="off" aria-label="Search the web"><button type="submit">Search</button></form><div class="quick-links"><a href="https://www.google.com/" data-url="https://www.google.com/">Google</a><a href="https://www.youtube.com/" data-url="https://www.youtube.com/">YouTube</a><a href="https://www.wikipedia.org/" data-url="https://www.wikipedia.org/">Wikipedia</a></div>';
+  page.innerHTML='<div class="start-mark">N</div><p class="start-eyebrow">NEXUS BROWSER</p><h1>Where to?</h1><p>Search the web or enter a website address above.</p><form id="start-form" class="start-search"><input id="start-address" placeholder="Search Google or enter a URL" autocomplete="off" aria-label="Search the web"><button type="submit">Search</button></form><div class="quick-links"><a href="https://www.google.com/" data-url="https://www.google.com/">Google</a><a href="https://www.youtube.com/" data-url="https://www.youtube.com/">YouTube</a><a href="https://www.wikipedia.org/" data-url="https://www.wikipedia.org/">Wikipedia</a></div>';
   view.appendChild(page);
   page.querySelector("#start-form").addEventListener("submit",event=>{event.preventDefault();navigate(page.querySelector("#start-address").value,true)});
   page.querySelectorAll("[data-url]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();navigate(link.dataset.url,true)}));
@@ -106,7 +106,7 @@ async function navigate(input,addHistory=true){
     await prepareTransport();
     if(tab.id!==activeTabId){activateTab(tab.id)}
     if(!tab.frame){
-      tab.frame=scramjet.createFrame();tab.frame.frame.className="proxy-frame";tab.frame.frame.title="CXRSO Browser tab";tab.frame.frame.hidden=true;
+      tab.frame=scramjet.createFrame();tab.frame.frame.className="proxy-frame";tab.frame.frame.title="NEXUS Browser tab";tab.frame.frame.hidden=true;
       tab.frame.frame.addEventListener("load",()=>{if(activeTabId===tab.id)setStatus("Page loaded")});
       view.appendChild(tab.frame.frame);
     }
@@ -152,7 +152,7 @@ homeButton.addEventListener("click",()=>{
   tab.url="";tab.title="New tab";tab.history=[];tab.historyIndex=-1;updateActiveView();
 });
 newTabButton.addEventListener("click",()=>{const tab=createTab();if(tab)address.focus()});
-document.getElementById("menu").addEventListener("click",()=>{browseError.textContent="CXRSO Browser · Scramjet engine · Up to 8 tabs · Some websites may restrict proxy access."});
+document.getElementById("menu").addEventListener("click",()=>{browseError.textContent="NEXUS Browser · Scramjet engine · Up to 8 tabs · Some websites may restrict proxy access."});
 document.addEventListener("keydown",event=>{
   const key=event.key.toLowerCase(),mod=event.ctrlKey||event.metaKey;
   if(mod&&key==="l"){event.preventDefault();address.focus();address.select()}
