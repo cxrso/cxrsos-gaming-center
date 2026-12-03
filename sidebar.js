@@ -46,6 +46,9 @@
     const intro=document.querySelector(".cxrso-library-intro");
     const main=document.querySelector("main");
     if(main&&!document.getElementById("nexus-greeting")){const greeting=document.createElement("section");greeting.id="nexus-greeting";greeting.innerHTML='<div class="nexus-greeting-kicker">NEXUS GAMING</div><h1></h1><p>Your next adventure starts here.</p>';main.insertBefore(greeting,main.firstChild);}
+    const allWrapper=document.getElementById("allZonesWrapper");
+    if(main&&allWrapper&&!document.getElementById("nexus-start-prompt")){const prompt=document.createElement("section");prompt.id="nexus-start-prompt";prompt.innerHTML='<div class="nexus-start-orbit">✦</div><h2>Select a category or search to get started!</h2><p>Choose a game section from the sidebar, or search for a game above.</p>';allWrapper.parentNode.insertBefore(prompt,allWrapper);}
+    document.body.classList.add("nexus-awaiting-choice");
     if(intro)intro.hidden=true;
     const allSummary=document.getElementById("allSummary");if(allSummary)allSummary.hidden=true;
     setupWelcome();
@@ -70,6 +73,7 @@
       const button=e.target.closest(".cxrso-side-link");if(!button)return;markActive(button);
       
       if(!nativeFilter||!nativeSearch)return;
+      document.body.classList.remove("nexus-awaiting-choice");
       nativeSearch.value="";
       nativeSearch.dispatchEvent(new Event("input",{bubbles:true}));
       nativeFilter.value=button.dataset.tag||"none";
@@ -93,7 +97,6 @@
         b.append(icon,name);categoryNav.appendChild(b);
       });
       refreshCounts();
-      if(nativeFilter.value==="none"&&options.length){nativeFilter.value=options[0].value;nativeFilter.dispatchEvent(new Event("change",{bubbles:true}));syncActiveFromNative();}
     }
     function refreshCounts(){
       // The canonical category membership is zone.special in the original data.
@@ -101,11 +104,17 @@
     }
     if(nativeFilter){
       new MutationObserver(syncCategories).observe(nativeFilter,{childList:true,subtree:true,attributes:true});
+      if(Array.from(nativeFilter.options).some(o=>o.value==="none"))nativeFilter.value="none";
       syncCategories();
       syncActiveFromNative();
+      nativeFilter.dispatchEvent(new Event("change",{bubbles:true}));
       const gameContainer=document.getElementById("container");
       if(gameContainer)new MutationObserver(refreshCounts).observe(gameContainer,{childList:true,subtree:true,attributes:true,attributeFilter:["data-tags","data-tag"]});
       refreshCounts();
+      const updateDiscovery=()=>{const searching=!!(nativeSearch&&nativeSearch.value.trim());const choosing=!!(nativeFilter&&nativeFilter.value&&nativeFilter.value!=="none");document.body.classList.toggle("nexus-awaiting-choice",!searching&&!choosing);if(searching){const all=document.getElementById("allZonesWrapper");if(all)all.open=true;}};
+      if(nativeSearch)nativeSearch.addEventListener("input",updateDiscovery);
+      if(nativeFilter)nativeFilter.addEventListener("change",updateDiscovery);
+      updateDiscovery();
     }
     window.addEventListener("storage",e=>{if(e.key===KEY)setCollapsed(e.newValue!=="false");});
   }
@@ -116,7 +125,7 @@
     const greeting=document.querySelector("#nexus-greeting h1");
     const setGreeting=name=>{if(greeting)greeting.textContent="Welcome, "+name;};
     if(username){setGreeting(username);return;}
-    const overlay=document.createElement("div");overlay.className="nexus-welcome-overlay";overlay.innerHTML='<form class="nexus-welcome-card"><div class="nexus-welcome-mark">N</div><div class="nexus-welcome-kicker">WELCOME TO THE NEXT LEVEL</div><h1>Welcome</h1><p>Make a Unique Username:</p><input class="nexus-username-input" type="text" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Enter your username" aria-label="Choose a username" required><button class="nexus-enter-button" type="submit">Enter <span>↗</span></button><div class="nexus-welcome-note">Your username is saved on this device.</div></form>';
+    const overlay=document.createElement("div");overlay.className="nexus-welcome-overlay";overlay.innerHTML='<form class="nexus-welcome-card"><div class="nexus-welcome-mark">NEXUS</div><div class="nexus-welcome-kicker">WELCOME TO THE NEXT LEVEL</div><h1>Welcome</h1><p>Make a Unique Username:</p><input class="nexus-username-input" type="text" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Enter your username" aria-label="Choose a username" required><button class="nexus-enter-button" type="submit">Enter <span>↗</span></button><div class="nexus-welcome-note">Your username is saved on this device.</div></form>';
     document.body.appendChild(overlay);
     const input=overlay.querySelector("input");input.focus();
     overlay.querySelector("form").addEventListener("submit",event=>{event.preventDefault();const name=input.value.trim().replace(/\s+/g," ");if(name.length<2){input.setCustomValidity("Please enter at least 2 characters.");input.reportValidity();return;}input.setCustomValidity("");try{localStorage.setItem(USER_KEY,name);}catch(_){}setGreeting(name);overlay.classList.add("nexus-welcome-exit");window.setTimeout(()=>overlay.remove(),650);});
