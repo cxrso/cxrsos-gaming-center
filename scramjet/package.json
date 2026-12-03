@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "CXRSO Browser Scramjet service based on the official MercuryWorkshop Scramjet App",
+  "description": "NEXUS Browser Scramjet service based on the official MercuryWorkshop Scramjet App",
   "engines": {
     "node": ">=20"
   },
