@@ -677,3 +677,56 @@ body.nexus-awaiting-choice #nexus-start-prompt{display:grid}
 .nexus-start-orbit{display:grid;place-items:center;width:54px;height:54px;border-radius:18px;color:#fff;font-size:25px;border:1px solid #ffffff55;background:linear-gradient(145deg,#ffffff35,#ffffff08);box-shadow:inset 0 1px 0 #ffffff88,0 10px 30px #0004;animation:nexus-orbit-glow 3s ease-in-out infinite}
 @keyframes nexus-orbit-glow{0%,100%{transform:translateY(0) rotate(0);box-shadow:inset 0 1px 0 #ffffff88,0 10px 30px #0004}50%{transform:translateY(-5px) rotate(8deg);box-shadow:inset 0 1px 0 #ffffffaa,0 15px 36px #ffffff20}}
 .nexus-welcome-mark{width:auto!important;min-width:116px!important;height:58px!important;padding:0 17px!important;border-radius:17px!important;font-family:'Technix','Eurostile','Bank Gothic','Arial Narrow',sans-serif!important;font-size:20px!important;font-weight:900!important;letter-spacing:.08em!important;white-space:nowrap}
+
+
+/* NEXUS — compact sidebar that fits without an internal scrollbar. */
+:root{--cxrso-side-width:320px;--cxrso-side-collapsed:68px}
+html body #cxrso-sidebar{
+  width:var(--cxrso-side-width)!important;
+  padding:13px 11px!important;
+  overflow:hidden!important;
+  scrollbar-width:none!important;
+}
+html body #cxrso-sidebar::-webkit-scrollbar{display:none!important}
+html body.cxrso-sidebar-collapsed #cxrso-sidebar{width:var(--cxrso-side-collapsed)!important}
+html body #cxrso-sidebar .cxrso-side-head{min-height:34px!important;gap:8px!important}
+html body #cxrso-sidebar .cxrso-side-section{margin-top:4px!important;min-height:0!important}
+html body #cxrso-sidebar .cxrso-side-label{padding:7px 7px 5px!important;font-size:9px!important}
+html body #cxrso-sidebar #cxrso-side-categories{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:none!important;
+  grid-auto-flow:row!important;
+  grid-auto-rows:minmax(32px,auto)!important;
+  grid-auto-columns:auto!important;
+  gap:5px!important;
+  align-content:start!important;
+  max-height:none!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+html body #cxrso-sidebar #cxrso-side-categories .cxrso-side-link{
+  min-height:32px!important;
+  height:32px!important;
+  padding:4px 7px!important;
+  gap:6px!important;
+  border-radius:11px!important;
+  font-size:11px!important;
+  line-height:1.1!important;
+}
+html body #cxrso-sidebar .cxrso-side-icon{font-size:13px!important;min-width:16px!important}
+html body #cxrso-sidebar .nexus-side-search{padding:4px 0 7px!important}
+html body #cxrso-sidebar #searchBar{min-height:39px!important;height:39px!important;padding:8px 11px!important;font-size:12px!important;border-radius:12px!important}
+html body #cxrso-sidebar .cxrso-side-proxy{min-height:37px!important;padding:8px 10px!important;margin-top:7px!important;font-size:11px!important;border-radius:11px!important}
+html body #cxrso-sidebar .cxrso-side-footer{margin-top:7px!important;padding-top:7px!important;font-size:9px!important}
+html body.cxrso-sidebar-collapsed #cxrso-sidebar #cxrso-side-categories{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:34px!important}
+html body.cxrso-sidebar-collapsed #cxrso-sidebar #cxrso-side-categories .cxrso-side-link{height:34px!important;min-height:34px!important}
+@media(max-height:700px){
+  html body #cxrso-sidebar{top:10px!important;bottom:10px!important;padding:9px 9px!important}
+  html body #cxrso-sidebar #cxrso-side-categories{grid-auto-rows:29px!important;gap:4px!important}
+  html body #cxrso-sidebar #cxrso-side-categories .cxrso-side-link{height:29px!important;min-height:29px!important;padding:3px 6px!important;font-size:10px!important}
+  html body #cxrso-sidebar .cxrso-side-label{padding:5px 6px 4px!important}
+  html body #cxrso-sidebar #searchBar{height:34px!important;min-height:34px!important}
+  html body #cxrso-sidebar .cxrso-side-proxy{min-height:32px!important;padding:6px 8px!important}
+}
+@media(max-width:800px){html body #cxrso-sidebar{width:min(320px,88vw)!important}html body.cxrso-sidebar-collapsed #cxrso-sidebar{width:min(68px,20vw)!important}}
