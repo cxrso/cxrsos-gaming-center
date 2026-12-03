@@ -588,37 +588,13 @@ html body.cxrso-sidebar-collapsed #cxrso-sidebar #cxrso-side-categories .cxrso-s
 }
 
 
-/* Collapsed category rail: show four shortcuts, then a compact expand affordance. */
-html body #cxrso-sidebar .cxrso-side-more{
-  display:none;
-  border:0;
-  background:transparent;
-  color:rgba(255,255,255,.72);
-  font-size:10px;
-  line-height:1.2;
-  letter-spacing:.04em;
-  padding:5px 2px 2px;
-  cursor:pointer;
-  text-align:center;
-  width:100%;
-}
-html body.cxrso-sidebar-collapsed #cxrso-sidebar #cxrso-side-categories{
-  display:flex!important;
-  flex-direction:column!important;
-  gap:5px!important;
-  grid-template-columns:none!important;
-  grid-template-rows:none!important;
-  grid-auto-flow:row!important;
-}
-html body.cxrso-sidebar-collapsed #cxrso-sidebar #cxrso-side-categories > .cxrso-side-link:nth-of-type(n+5){
-  display:none!important;
-}
-html body.cxrso-sidebar-collapsed #cxrso-sidebar .cxrso-side-more{
-  display:block!important;
-}
-@media(max-width:800px){
-  html body.cxrso-sidebar-collapsed #cxrso-sidebar #cxrso-side-categories{
-    display:flex!important;
-    flex-direction:column!important;
-  }
+
+
+/* NEXUS GAMING — remove the backing panel behind the game library without hiding its contents. */
+html body #allZonesWrapper{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
 }
