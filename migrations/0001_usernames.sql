@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS usernames (
   username_key TEXT PRIMARY KEY,
   username TEXT NOT NULL,
-  claim_token_hash TEXT NOT NULL UNIQUE,
+  claim_token_hash TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
 
