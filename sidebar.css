@@ -538,3 +538,51 @@ html body #cxrso-sidebar .cxrso-side-link{
   max-width:100%!important;
   align-self:stretch!important;
 }
+
+
+/* NEXUS GAMING — compact 1×8 icon rail, expanding into a 2×8 category grid. */
+:root{--cxrso-side-width:380px;--cxrso-side-collapsed:76px}
+html body #cxrso-sidebar{
+  width:var(--cxrso-side-width);
+  transition:width .28s cubic-bezier(.2,.8,.2,1),transform .22s ease;
+}
+html body #cxrso-sidebar #cxrso-side-categories{
+  display:grid!important;
+  grid-template-rows:repeat(8,minmax(38px,auto));
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(0,1fr);
+  gap:6px;
+  max-height:none!important;
+  overflow:visible!important;
+  align-content:start;
+}
+html body #cxrso-sidebar #cxrso-side-categories .cxrso-side-link{
+  min-width:0;
+  min-height:38px;
+  padding:7px 9px;
+}
+html body.cxrso-sidebar-collapsed #cxrso-sidebar{
+  width:var(--cxrso-side-collapsed);
+}
+html body.cxrso-sidebar-collapsed #cxrso-sidebar #cxrso-side-categories{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:repeat(8,minmax(40px,auto));
+  grid-auto-flow:row;
+  grid-auto-columns:auto;
+}
+html body.cxrso-sidebar-collapsed #cxrso-sidebar .cxrso-side-section{
+  width:100%!important;
+}
+html body.cxrso-sidebar-collapsed #cxrso-sidebar #cxrso-side-categories .cxrso-side-link{
+  justify-content:center;
+  padding-inline:4px;
+}
+@media(max-width:800px){
+  html body #cxrso-sidebar{width:min(380px,88vw)}
+  html body.cxrso-sidebar-collapsed #cxrso-sidebar{width:min(290px,86vw)}
+  html body.cxrso-sidebar-collapsed #cxrso-sidebar #cxrso-side-categories{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:repeat(8,minmax(38px,auto));
+    grid-auto-flow:column;
+  }
+}
