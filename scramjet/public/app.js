@@ -75,7 +75,13 @@ function renderStartPage(){
   page.querySelector("#start-form").addEventListener("submit",event=>{event.preventDefault();navigate(page.querySelector("#start-address").value,true)});
 
 }
-view.addEventListener("click",event=>{\n  const link=event.target.closest("a[data-url]");\n  if(!link||!view.contains(link))return;\n  event.preventDefault();\n  navigate(link.dataset.url,true);\n});\nfunction createTab(){
+view.addEventListener("click",event=>{
+  const link=event.target.closest("a[data-url]");
+  if(!link||!view.contains(link))return;
+  event.preventDefault();
+  navigate(link.dataset.url,true);
+});
+function createTab(){
   if(tabs.length>=MAX_TABS){setStatus("You can have up to 8 tabs open.");return null}
   const tab={id:nextTabId++,title:"New tab",url:"",history:[],historyIndex:-1,frame:null};
   tabs.push(tab);activeTabId=tab.id;updateActiveView();return tab;
