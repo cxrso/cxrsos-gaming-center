@@ -147,16 +147,15 @@
   (function removePageAds(){
     const selectors=[
       "[data-reviq-sticky-ad]",
-      "body > [data-ad]",
-      "body > #aniBox",
-      "body > avp-player-ui[data-ad-owner='video']",
-      "body > avp-video-ad",
-      "body > #aniview_slot_1641045001",
-      "body > #aniview_slot_1641045001gui",
-      "body > [id^='google_ads_iframe_']",
-      "body > iframe[title='3rd party ad content']"
-    ];
-    const style=document.createElement("style");
+      "[data-ad]",
+      "#aniBox",
+      "avp-player-ui[data-ad-owner='video']",
+      "avp-video-ad",
+      "#av-container",
+      "[id^='aniview_slot_']",
+      "[id^='google_ads_iframe_']",
+      "iframe[title='3rd party ad content']"
+    ];    const style=document.createElement("style");
     style.id="nexus-no-ads";
     style.textContent=selectors.join(",")+"{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;width:0!important;height:0!important;max-height:0!important;overflow:hidden!important}";
     (document.head||document.documentElement).appendChild(style);
