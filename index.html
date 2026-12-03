@@ -947,9 +947,10 @@ footer{background:#101014!important;border-top:1px solid var(--cxrso-ui-line)!im
 @media(prefers-reduced-motion:reduce){.zone-item{transition:none!important}.zone-item:hover{transform:none!important}}
 </style>
 <style id="nexus-winter-background">
-html,body{background:transparent!important;background-image:none!important}
+html,html body{background:transparent!important;background-color:transparent!important;background-image:none!important}
 body{isolation:isolate}
 #nexus-winter-bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none;filter:brightness(.58) saturate(.82)}
+body>#cxrso-sidebar,body>#cxrso-side-mobile,body>#cxrso-updates-trigger,body>#cxrso-updates-backdrop,body>#nexus-greeting,body>.nexus-welcome-overlay,body>#cxrso-big-announcement{z-index:10}
 @media(prefers-reduced-motion:reduce){#nexus-winter-bg{display:none}}
 </style>
 </head>
