@@ -730,3 +730,10 @@ html body.cxrso-sidebar-collapsed #cxrso-sidebar #cxrso-side-categories .cxrso-s
   html body #cxrso-sidebar .cxrso-side-proxy{min-height:32px!important;padding:6px 8px!important}
 }
 @media(max-width:800px){html body #cxrso-sidebar{width:min(320px,88vw)!important}html body.cxrso-sidebar-collapsed #cxrso-sidebar{width:min(68px,20vw)!important}}
+
+
+/* NEXUS: hide the legacy top toolbar without deleting it; its controls remain in the markup for future restoration. */
+html body>header{display:none!important;visibility:hidden!important;}
+html body>header .control-buttons,
+html body>header .control-button{display:none!important;visibility:hidden!important;}
+@media(max-width:800px){body.cxrso-sidebar-expanded main,body.cxrso-sidebar-collapsed main{padding-top:24px!important;}}
