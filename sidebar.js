@@ -119,16 +119,39 @@
     window.addEventListener("storage",e=>{if(e.key===KEY)setCollapsed(e.newValue!=="false");});
   }
 
-  function setupWelcome(){
+  async function setupWelcome(){
     const USER_KEY="nexus-gaming-username-v1";
-    let username="";try{username=(localStorage.getItem(USER_KEY)||"").trim();}catch(_){}
+    const CLAIM_KEY="nexus-gaming-username-claim-v1";
     const greeting=document.querySelector("#nexus-greeting h1");
     const setGreeting=name=>{if(greeting)greeting.textContent="Welcome, "+name;};
-    if(username){setGreeting(username);return;}
-    const overlay=document.createElement("div");overlay.className="nexus-welcome-overlay";overlay.innerHTML='<form class="nexus-welcome-card"><div class="nexus-welcome-mark">N Ξ X U S</div><div class="nexus-welcome-kicker">WELCOME TO THE NEXT LEVEL</div><h1>Welcome</h1><p>Make a Unique Username:</p><input class="nexus-username-input" type="text" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Enter your username" aria-label="Choose a username" required><button class="nexus-enter-button" type="submit">Enter <span>↗</span></button><div class="nexus-welcome-note">Your username is saved on this device.</div></form>';
+    const getClaimToken=()=>{
+      let token="";try{token=localStorage.getItem(CLAIM_KEY)||"";}catch(_){}
+      if(!token){const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);token=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");try{localStorage.setItem(CLAIM_KEY,token);}catch(_){}}
+      return token;
+    };
+    let saved="";try{saved=(localStorage.getItem(USER_KEY)||"").trim();}catch(_){}
+    const overlay=document.createElement("div");overlay.className="nexus-welcome-overlay";overlay.innerHTML='<form class="nexus-welcome-card"><div class="nexus-welcome-mark">N Ξ X U S</div><div class="nexus-welcome-kicker">WELCOME TO THE NEXT LEVEL</div><h1>Welcome</h1><p>Make a Unique Username:</p><input class="nexus-username-input" type="text" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Enter your username" aria-label="Choose a username" required><button class="nexus-enter-button" type="submit">Enter <span>↗</span></button><div class="nexus-welcome-note" role="status">Usernames are unique across NEXUS.</div></form>';
     document.body.appendChild(overlay);
-    const input=overlay.querySelector("input");input.focus();
-    overlay.querySelector("form").addEventListener("submit",event=>{event.preventDefault();const name=input.value.trim().replace(/\s+/g," ");if(name.length<2){input.setCustomValidity("Please enter at least 2 characters.");input.reportValidity();return;}input.setCustomValidity("");try{localStorage.setItem(USER_KEY,name);}catch(_){}setGreeting(name);overlay.classList.add("nexus-welcome-exit");window.setTimeout(()=>overlay.remove(),650);});
+    const input=overlay.querySelector("input"),form=overlay.querySelector("form"),button=overlay.querySelector("button"),note=overlay.querySelector(".nexus-welcome-note");
+    const claim=async name=>{
+      const response=await fetch("/api/username",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({username:name,claimToken:getClaimToken()})});
+      let data={};try{data=await response.json();}catch(_){}
+      if(response.status===409)throw new Error("That username is already taken. Try another one.");
+      if(!response.ok)throw new Error(data.error||"Could not save your username. Please try again.");
+      try{localStorage.setItem(USER_KEY,data.username||name);}catch(_){}
+      setGreeting(data.username||name);
+      overlay.classList.add("nexus-welcome-exit");
+      window.setTimeout(()=>overlay.remove(),650);
+    };
+    input.focus();
+    if(saved){input.value=saved;button.disabled=true;note.textContent="Checking your saved username…";try{await claim(saved);return;}catch(error){button.disabled=false;note.textContent=error.message;input.value="";}}
+    form.addEventListener("submit",async event=>{
+      event.preventDefault();
+      const name=input.value.trim().replace(/\s+/g," ");
+      if(name.length<2){input.setCustomValidity("Please enter at least 2 characters.");input.reportValidity();return;}
+      input.setCustomValidity("");button.disabled=true;note.textContent="Checking username availability…";
+      try{await claim(name);}catch(error){note.textContent=error.message;button.disabled=false;input.focus();}
+    });
   }
 
   // Cursor-tracked liquid-glass ripple for game tiles. Delegation supports dynamically loaded games.
