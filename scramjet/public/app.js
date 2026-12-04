@@ -14,6 +14,9 @@ const reloadButton=document.getElementById("reload");
 const homeButton=document.getElementById("home");
 const loadingIndicator=document.getElementById("loading-indicator");
 const newTabButton=document.getElementById("new-tab");
+const menuButton=document.getElementById("menu");
+const browserMenu=document.getElementById("browser-menu");
+const closeMenuButton=document.getElementById("close-menu");
 const {ScramjetController}=$scramjetLoadController();
 const scramjet=new ScramjetController({files:{wasm:"/scram/scramjet.wasm.wasm",all:"/scram/scramjet.all.js",sync:"/scram/scramjet.sync.js"}});
 scramjet.init();
@@ -158,7 +161,33 @@ homeButton.addEventListener("click",()=>{
   tab.url="";tab.title="New tab";tab.history=[];tab.historyIndex=-1;updateActiveView();
 });
 newTabButton.addEventListener("click",()=>{const tab=createTab();if(tab)address.focus()});
-document.getElementById("menu").addEventListener("click",()=>{browseError.textContent="NEXUS Browser · Scramjet engine · Up to 8 tabs · Some websites may restrict proxy access."});
+function setMenuOpen(open){
+  browserMenu.classList.toggle("hidden",!open);
+  menuButton.setAttribute("aria-expanded",String(open));
+  if(open)closeMenuButton.focus();
+}
+menuButton.setAttribute("aria-haspopup","dialog");
+menuButton.setAttribute("aria-expanded","false");
+menuButton.addEventListener("click",()=>setMenuOpen(browserMenu.classList.contains("hidden")));
+closeMenuButton.addEventListener("click",()=>{setMenuOpen(false);menuButton.focus()});
+browserMenu.addEventListener("click",event=>{
+  const actionButton=event.target.closest("[data-menu-action]");
+  if(!actionButton)return;
+  const action=actionButton.dataset.menuAction;
+  setMenuOpen(false);
+  if(action==="new-tab"){createTab();address.focus()}
+  else if(action==="back")goHistory(-1);
+  else if(action==="forward")goHistory(1);
+  else if(action==="reload")reloadButton.click();
+  else if(action==="home")homeButton.click();
+  else if(action==="fullscreen"){
+    if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{})}
+    else{document.documentElement.requestFullscreen?.().catch(()=>{})}
+  }
+});
+document.addEventListener("click",event=>{
+  if(!browserMenu.classList.contains("hidden")&&!browserMenu.contains(event.target)&&!menuButton.contains(event.target))setMenuOpen(false);
+});
 document.addEventListener("keydown",event=>{
   const key=event.key.toLowerCase(),mod=event.ctrlKey||event.metaKey;
   if(mod&&key==="l"){event.preventDefault();address.focus();address.select()}
@@ -167,6 +196,7 @@ document.addEventListener("keydown",event=>{
   else if(mod&&key==="r"){event.preventDefault();reloadButton.click()}
   else if(event.altKey&&key==="arrowleft"){event.preventDefault();goHistory(-1)}
   else if(event.altKey&&key==="arrowright"){event.preventDefault();goHistory(1)}
+  else if(key==="escape"&&!browserMenu.classList.contains("hidden")){setMenuOpen(false);menuButton.focus()}
   else if(key==="escape"&&document.activeElement===address){address.blur()}
 });
 openBrowser().catch(error=>{setStatus(error.message||"Browser service unavailable.")});
