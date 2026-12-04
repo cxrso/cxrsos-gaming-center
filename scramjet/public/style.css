@@ -89,3 +89,32 @@ input:focus{border-color:rgba(255,255,255,.48);box-shadow:0 0 0 3px rgba(255,255
 .browser-footer{height:27px;flex:0 0 27px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;background:rgba(22,23,27,.86);border-top:1px solid var(--line);color:#9b9da5;font-size:9px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 @media(max-width:620px){.topbar{height:48px;flex-basis:48px;padding:0 11px}.top-actions{gap:10px}.engine-status{font-size:8px}.toolbar{gap:5px;padding:0 7px}.nav-controls{gap:0}.tool-btn{width:30px;height:32px}.address-form{gap:6px;padding-left:9px}.address-form button{padding:0 10px}.menu-btn{display:none}.browser-tab{min-width:105px;max-width:170px}.browser-feedback{top:142px;left:8px;right:8px}.browser-footer span:last-child{display:none}.start-page{padding:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Right-anchored NEXUS overflow menu */
+.browser-menu{
+  position:fixed;z-index:30;top:165px;right:14px;width:min(330px,calc(100vw - 24px));max-height:calc(100dvh - 185px);overflow-y:auto;
+  padding:14px;border:1px solid rgba(255,255,255,.2);border-radius:19px;
+  background:linear-gradient(145deg,rgba(39,40,45,.97),rgba(15,16,19,.97));
+  color:#f4f4f6;box-shadow:0 22px 65px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(30px) saturate(115%);-webkit-backdrop-filter:blur(30px) saturate(115%);
+  transform-origin:top right;animation:menu-in .18s ease-out;
+}
+.browser-menu.hidden{display:none!important}
+@keyframes menu-in{from{opacity:0;transform:translate(8px,-5px) scale(.97)}to{opacity:1;transform:translate(0) scale(1)}}
+.browser-menu-heading{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 12px;border-bottom:1px solid rgba(255,255,255,.11)}
+.browser-menu-heading strong,.browser-menu-heading small{display:block}
+.browser-menu-heading strong{font-size:13px;letter-spacing:.04em}
+.browser-menu-heading small{margin-top:3px;color:#aeb0b7;font-size:10px}
+.menu-close{width:29px;height:29px;border:1px solid rgba(255,255,255,.12);border-radius:9px;background:rgba(255,255,255,.06);color:#e8e8eb;font-size:20px;line-height:1}
+.menu-close:hover{background:rgba(255,255,255,.14)}
+.browser-menu-actions{display:grid;gap:4px;padding:10px 0}
+.browser-menu-actions button{width:100%;min-height:39px;display:flex;align-items:center;gap:11px;padding:7px 9px;border:1px solid transparent;border-radius:10px;background:transparent;color:#e6e6e9;text-align:left;font-size:12px;transition:background .16s ease,border-color .16s ease}
+.browser-menu-actions button:hover{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.09)}
+.browser-menu-actions button>span:first-child{width:20px;color:#fff;text-align:center;font-size:18px}
+.browser-menu-actions kbd{margin-left:auto;color:#92949c;font:10px ui-monospace,monospace}
+.browser-menu-about{padding:11px 10px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.045)}
+.browser-menu-about strong{font-size:11px;letter-spacing:.04em}
+.browser-menu-about p{margin:5px 0 0;color:#aeb0b7;font-size:10px;line-height:1.5}
+.menu-btn{flex:0 0 35px}
+@media(max-width:620px){.menu-btn{display:grid;width:34px;flex-basis:34px}.browser-menu{top:153px;right:9px;width:min(320px,calc(100vw - 18px));max-height:calc(100dvh - 170px)}}
+@media(prefers-reduced-motion:reduce){.browser-menu{animation:none}}
