@@ -917,3 +917,76 @@ html body .nexus-enter-button{
 html body .nexus-enter-button:hover{
   background:linear-gradient(145deg,rgba(255,255,255,.43),rgba(155,155,155,.23))!important;
 }
+
+
+/* NEXUS username gate — final neutral monochrome glass pass.
+   Keep this scoped to the welcome overlay so the rest of the site is untouched. */
+html body .nexus-welcome-overlay,
+html body .nexus-welcome-overlay *{
+  accent-color:#d8d8d8!important;
+  color-scheme:dark!important;
+}
+html body .nexus-welcome-overlay{
+  background:
+    radial-gradient(ellipse at 50% 32%,rgba(255,255,255,.055),transparent 54%),
+    rgba(0,0,0,.97)!important;
+  backdrop-filter:blur(28px) grayscale(1)!important;
+  -webkit-backdrop-filter:blur(28px) grayscale(1)!important;
+}
+html body .nexus-welcome-overlay .nexus-welcome-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(150,150,150,.065) 52%,rgba(20,20,20,.52))!important;
+  background-color:rgba(24,24,24,.92)!important;
+  border:1px solid rgba(255,255,255,.36)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.035),0 32px 90px rgba(0,0,0,.78)!important;
+  backdrop-filter:blur(42px) grayscale(1) saturate(0)!important;
+  -webkit-backdrop-filter:blur(42px) grayscale(1) saturate(0)!important;
+}
+html body .nexus-welcome-overlay .nexus-welcome-mark{
+  background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(100,100,100,.07))!important;
+  border:1px solid rgba(255,255,255,.42)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.40),0 12px 28px rgba(0,0,0,.42)!important;
+}
+html body .nexus-welcome-overlay .nexus-welcome-kicker,
+html body .nexus-welcome-overlay .nexus-welcome-card h1,
+html body .nexus-welcome-overlay .nexus-welcome-card p,
+html body .nexus-welcome-overlay .nexus-welcome-note{color:#f3f3f3!important}
+html body .nexus-welcome-overlay .nexus-username-input,
+html body .nexus-welcome-overlay .nexus-username-input:hover{
+  background:rgba(255,255,255,.065)!important;
+  background-color:rgba(255,255,255,.065)!important;
+  border:1px solid rgba(255,255,255,.30)!important;
+  color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13)!important;
+  backdrop-filter:blur(16px) grayscale(1) saturate(0)!important;
+  -webkit-backdrop-filter:blur(16px) grayscale(1) saturate(0)!important;
+}
+html body .nexus-welcome-overlay .nexus-username-input:focus{
+  background:rgba(255,255,255,.10)!important;
+  border-color:rgba(255,255,255,.68)!important;
+  box-shadow:0 0 0 4px rgba(255,255,255,.075),inset 0 1px 0 rgba(255,255,255,.18)!important;
+  outline:none!important;
+}
+html body .nexus-welcome-overlay .nexus-username-input::placeholder{color:rgba(255,255,255,.45)!important}
+html body .nexus-welcome-overlay .nexus-username-input:-webkit-autofill,
+html body .nexus-welcome-overlay .nexus-username-input:-webkit-autofill:hover,
+html body .nexus-welcome-overlay .nexus-username-input:-webkit-autofill:focus{
+  -webkit-text-fill-color:#fff!important;
+  -webkit-box-shadow:0 0 0 1000px #292929 inset!important;
+  transition:background-color 99999s ease-out 0s!important;
+}
+html body .nexus-welcome-overlay .nexus-enter-button,
+html body .nexus-welcome-overlay .nexus-enter-button:hover,
+html body .nexus-welcome-overlay .nexus-enter-button:focus-visible{
+  background:linear-gradient(145deg,rgba(255,255,255,.27),rgba(125,125,125,.12))!important;
+  background-color:#454545!important;
+  border:1px solid rgba(255,255,255,.46)!important;
+  color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.04),0 12px 28px rgba(0,0,0,.48)!important;
+  outline-color:rgba(255,255,255,.7)!important;
+  backdrop-filter:blur(20px) grayscale(1) saturate(0)!important;
+  -webkit-backdrop-filter:blur(20px) grayscale(1) saturate(0)!important;
+}
+html body .nexus-welcome-overlay .nexus-enter-button:disabled{
+  opacity:.55!important;
+  filter:grayscale(1)!important;
+}
